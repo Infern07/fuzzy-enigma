@@ -30,6 +30,11 @@ export default function Home() {
   const [showNoResponse, setShowNoResponse] = useState(false);
   const [showGreatResponse, setShowGreatResponse] = useState(false);
   const [showMehhResponse, setShowMehhResponse] = useState(false);
+  const [showRomanticQuestion, setShowRomanticQuestion] = useState(false);
+  const [showRomanticOptions, setShowRomanticOptions] = useState(false);
+  const [showRomanticYesResponse, setShowRomanticYesResponse] = useState(false);
+  const [showRomanticNoResponse, setShowRomanticNoResponse] = useState(false);
+  const [showRomanticKissResponse, setShowRomanticKissResponse] = useState(false);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
 
   const audioRef = useRef(null); // Ref to manage the audio instance
@@ -89,6 +94,21 @@ export default function Home() {
     setShowNoResponse(false);
     setShowGreatResponse(false);
     setShowMehhResponse(false);
+    setShowRomanticQuestion(false);
+    setShowRomanticOptions(false);
+    setShowRomanticYesResponse(false);
+    setShowRomanticNoResponse(false);
+    setShowRomanticKissResponse(false);
+    changeSong("/blue.mp3"); // Reset to default song
+  };
+
+  const handleBack = () => {
+    setSelectedOption(""); // Reset the selected option
+    setShowRomanticQuestion(true); // Show the romantic question screen
+    setShowRomanticOptions(true); // Show the options
+    setShowRomanticYesResponse(false); // Hide the "Ha bahout" response
+    setShowRomanticNoResponse(false); // Hide the "Nope" response
+    setShowRomanticKissResponse(false); // Hide the "Just kiss me already" response
     changeSong("/blue.mp3"); // Reset to default song
   };
 
@@ -109,6 +129,20 @@ export default function Home() {
     } else if (selectedOption === "Mehh 😕") {
       setShowMehhResponse(true);
       changeSong("/sad.mp3"); // Change to sad song
+    } else if (selectedOption === "Click here after you're done") {
+      setShowRomanticQuestion(true);
+      setTimeout(() => {
+        setShowRomanticOptions(true);
+      }, 2000);
+    } else if (selectedOption === "Ha bahout") {
+      setShowRomanticYesResponse(true);
+      changeSong("/co2.mp3");
+    } else if (selectedOption === "Nope") {
+      setShowRomanticNoResponse(true);
+      changeSong("/choad.mp3"); 
+    } else if (selectedOption === "Just kiss me already") {
+      setShowRomanticKissResponse(true);
+      changeSong("/daddy.mp3"); 
     }
   }, [selectedOption]);
 
@@ -143,7 +177,7 @@ export default function Home() {
       )}
 
       {/* Floating hearts (only show if not in Go Out screen) */}
-      {!showGoOutOptions && !showYesResponse && !showNoResponse && !showGreatResponse && !showMehhResponse && (
+      {!showGoOutOptions && !showYesResponse && !showNoResponse && !showGreatResponse && !showMehhResponse && !showRomanticQuestion && (
         <div className="absolute inset-0 pointer-events-none">
           {[...Array(10)].map((_, i) => (
             <motion.div
@@ -170,7 +204,7 @@ export default function Home() {
       )}
 
       {/* Main Text (only show if not in Go Out screen) */}
-      {!showGoOutOptions && !showYesResponse && !showNoResponse && !showGreatResponse && !showMehhResponse && (
+      {!showGoOutOptions && !showYesResponse && !showNoResponse && !showGreatResponse && !showMehhResponse && !showRomanticQuestion && (
         <AnimatePresence mode="wait">
           {!selectedOption ? (
             !showDarkModeText ? (
@@ -207,9 +241,9 @@ export default function Home() {
       )}
 
       {/* Options (only show if not in Go Out screen) */}
-      {!selectedOption && showDarkModeText && !showGoOutOptions && !showYesResponse && !showNoResponse && !showGreatResponse && !showMehhResponse && (
+      {!selectedOption && showDarkModeText && !showGoOutOptions && !showYesResponse && !showNoResponse && !showGreatResponse && !showMehhResponse && !showRomanticQuestion && (
         <div className="absolute bottom-40 flex gap-6">
-          {["Great 😊", "Mehh 😕", "Apki Yad Arahii Thi Bahut 🥺"].map(
+          {["Great 😊", "Mehh 😕", "Apki Yad Arahii Thi Bahut 🥺", "Click here after you're done"].map(
             (text, index) => (
               <motion.button
                 key={index}
@@ -470,6 +504,166 @@ export default function Home() {
             onClick={handleReset}
           >
             Reset
+          </motion.button>
+        </motion.div>
+      )}
+
+      {/* Romantic Question */}
+      {showRomanticQuestion && (
+        <motion.div
+          key="romantic-question"
+          className="absolute inset-0 flex flex-col items-center justify-center bg-purple-100"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+        >
+          <motion.p
+            className="text-6xl font-extrabold text-purple-600 text-center"
+            style={{ fontFamily: "Caveat, cursive" }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 1 }}
+          >
+            Huna me romantic? 💜
+          </motion.p>
+          {showRomanticOptions && (
+            <motion.div
+              className="flex gap-6 mt-8"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1, duration: 1 }}
+            >
+              {["Ha bahout", "Nope", "Just kiss me already"].map((text, index) => (
+                <motion.button
+                  key={index}
+                  className="text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500"
+                  style={{
+                    fontFamily: "Caveat, cursive",
+                    background: "rgba(255, 255, 255, 0.1)",
+                    backdropFilter: "blur(10px)",
+                  }}
+                  whileHover={{ scale: 1.2 }}
+                  whileTap={{ scale: 0.9 }}
+                  onClick={() => setSelectedOption(text)}
+                >
+                  {text}
+                </motion.button>
+              ))}
+            </motion.div>
+          )}
+        </motion.div>
+      )}
+
+      {/* Romantic Yes Response */}
+      {showRomanticYesResponse && (
+        <motion.div
+          key="romantic-yes-response"
+          className="absolute inset-0 flex flex-col items-center justify-center bg-purple-100"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+        >
+          <motion.p
+            className="text-6xl font-extrabold text-purple-600 text-center"
+            style={{ fontFamily: "Caveat, cursive" }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 1 }}
+          >
+            I know right. Just for you though. And I hope you be just as with me. <br/>ONLY ME.
+          </motion.p>
+          <motion.p
+            className="text-4xl font-bold text-purple-600 mt-4"
+            style={{ fontFamily: "Caveat, cursive" }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1, duration: 1 }}
+          >
+            Also thank you for the tshirt love.
+          </motion.p>
+          <motion.button
+            className="mt-8 text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500 bg-purple-600 text-white"
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={handleBack}
+          >
+            Back
+          </motion.button>
+        </motion.div>
+      )}
+
+      {/* Romantic No Response */}
+      {showRomanticNoResponse && (
+        <motion.div
+          key="romantic-no-response"
+          className="absolute inset-0 flex flex-col items-center justify-center bg-purple-100"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+        >
+          <motion.p
+            className="text-6xl font-extrabold text-purple-600 text-center"
+            style={{ fontFamily: "Caveat, cursive" }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 1 }}
+          >
+            Aww ok bae I'll try to do something better next time.
+          </motion.p>
+          <motion.p
+            className="text-4xl font-bold text-purple-600 mt-4"
+            style={{ fontFamily: "Caveat, cursive" }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1, duration: 1 }}
+          >
+            Btw thank you for the tshirt love.
+          </motion.p>
+          <motion.button
+            className="mt-8 text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500 bg-purple-600 text-white"
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={handleBack}
+          >
+            Back
+          </motion.button>
+        </motion.div>
+      )}
+
+      {/* Romantic Kiss Response */}
+      {showRomanticKissResponse && (
+        <motion.div
+          key="romantic-kiss-response"
+          className="absolute inset-0 flex flex-col items-center justify-center bg-purple-100"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+        >
+          <motion.p
+            className="text-6xl font-extrabold text-purple-600 text-center"
+            style={{ fontFamily: "Caveat, cursive" }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 1 }}
+          >
+            It was a trap. There is nothing here. You are getting kissed now baby for fucking real. DO NOT RESIST.
+          </motion.p>
+          <motion.p
+            className="text-4xl font-bold text-purple-600 mt-4"
+            style={{ fontFamily: "Caveat, cursive" }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1, duration: 1 }}
+          >
+            Also thank you for the tshirt love.
+          </motion.p>
+          <motion.button
+            className="mt-8 text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500 bg-purple-600 text-white"
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={handleBack}
+          >
+            Back
           </motion.button>
         </motion.div>
       )}
