@@ -1,101 +1,478 @@
-import Image from "next/image";
+"use client";
+
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import "@fontsource/caveat"; // Importing Google Fonts
+import "@fontsource/satisfy";
+import "@fontsource/permanent-marker";
+import "@fontsource/oleo-script";
+import "@fontsource/dancing-script";
+import "@fontsource/lobster";
+
+const words = [
+  { text: "Mahekkkk", font: "Caveat, cursive" },
+  { text: "Princess", font: "Satisfy, cursive" },
+  { text: "Bbg", font: "Permanent Marker, cursive" },
+  { text: "Honey", font: "Oleo Script, cursive" },
+  { text: "Darling", font: "dancing script, cursive" },
+  { text: "Kitten", font: "Permanent Marker, cursive" },
+];
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const [currentWordIndex, setCurrentWordIndex] = useState(0);
+  const [theme, setTheme] = useState("light");
+  const [showDarkModeText, setShowDarkModeText] = useState(false);
+  const [selectedOption, setSelectedOption] = useState("");
+  const [showMissedYouText, setShowMissedYouText] = useState(false);
+  const [showGoOutText, setShowGoOutText] = useState(false);
+  const [showGoOutOptions, setShowGoOutOptions] = useState(false);
+  const [showYesResponse, setShowYesResponse] = useState(false);
+  const [showNoResponse, setShowNoResponse] = useState(false);
+  const [showGreatResponse, setShowGreatResponse] = useState(false);
+  const [showMehhResponse, setShowMehhResponse] = useState(false);
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const audioRef = useRef(null); // Ref to manage the audio instance
+
+  useEffect(() => {
+    const wordInterval = setInterval(() => {
+      setCurrentWordIndex((prev) => {
+        if (prev === words.length - 1) {
+          setTimeout(() => {
+            setTheme("dark");
+            setTimeout(() => setShowDarkModeText(true), 500);
+          }, 5000);
+          return prev;
+        }
+        return prev + 1;
+      });
+    }, 1600); // Slightly faster animation
+
+    return () => clearInterval(wordInterval);
+  }, []);
+
+  // Initialize audio
+  useEffect(() => {
+    audioRef.current = new Audio("/blue.mp3"); // Default song
+    audioRef.current.loop = true;
+
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+      }
+    };
+  }, []);
+
+  const handlePlayMusic = () => {
+    if (audioRef.current) {
+      audioRef.current.play();
+      setIsMusicPlaying(true);
+    }
+  };
+
+  const changeSong = (songFile) => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      audioRef.current.src = songFile;
+      audioRef.current.play();
+    }
+  };
+
+  const handleReset = () => {
+    setSelectedOption("");
+    setShowMissedYouText(false);
+    setShowGoOutText(false);
+    setShowGoOutOptions(false);
+    setShowYesResponse(false);
+    setShowNoResponse(false);
+    setShowGreatResponse(false);
+    setShowMehhResponse(false);
+    changeSong("/blue.mp3"); // Reset to default song
+  };
+
+  useEffect(() => {
+    if (selectedOption === "Apki Yad Arahii Thi Bahut 🥺") {
+      setTimeout(() => {
+        setShowMissedYouText(true);
+        setTimeout(() => {
+          setShowGoOutText(true);
+          setTimeout(() => {
+            setShowGoOutOptions(true);
+          }, 2000);
+        }, 2000);
+      }, 5000); // Adjust the delay as needed
+    } else if (selectedOption === "Great 😊") {
+      setShowGreatResponse(true);
+      changeSong("/happy.mp3"); // Change to happy song
+    } else if (selectedOption === "Mehh 😕") {
+      setShowMehhResponse(true);
+      changeSong("/sad.mp3"); // Change to sad song
+    }
+  }, [selectedOption]);
+
+  const handleYesClick = () => {
+    setShowYesResponse(true);
+    changeSong("/un.mp3"); // Change to romantic song
+  };
+
+  const handleNoClick = () => {
+    setShowNoResponse(true);
+    changeSong("/sad2.mp3"); // Change to sad song
+  };
+
+  return (
+    <div
+      className={`min-h-screen flex items-center justify-center transition-all duration-1000 relative overflow-hidden ${
+        theme === "light"
+          ? "bg-pink-100 text-pink-600"
+          : "bg-gray-900 text-blue-300"
+      }`}
+    >
+      {/* Play Music Button */}
+      {!isMusicPlaying && (
+        <motion.button
+          className="absolute top-4 right-4 text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500 bg-blue-600 text-white"
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+          onClick={handlePlayMusic}
+        >
+          Play Music 🎵
+        </motion.button>
+      )}
+
+      {/* Floating hearts (only show if not in Go Out screen) */}
+      {!showGoOutOptions && !showYesResponse && !showNoResponse && !showGreatResponse && !showMehhResponse && (
+        <div className="absolute inset-0 pointer-events-none">
+          {[...Array(10)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute text-2xl"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+              }}
+              initial={{ opacity: 0 }}
+              animate={{
+                opacity: [0, 1, 0],
+                y: "-100vh",
+              }}
+              transition={{
+                duration: Math.random() * 5 + 3,
+                repeat: Infinity,
+              }}
+            >
+              {theme === "light" ? "❤️" : "💙"}
+            </motion.div>
+          ))}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+      )}
+
+      {/* Main Text (only show if not in Go Out screen) */}
+      {!showGoOutOptions && !showYesResponse && !showNoResponse && !showGreatResponse && !showMehhResponse && (
+        <AnimatePresence mode="wait">
+          {!selectedOption ? (
+            !showDarkModeText ? (
+              <h1 className="text-6xl font-extrabold z-10 font-lobster">
+                Helloooooo{" "}
+                <motion.span
+                  key={currentWordIndex}
+                  style={{ fontFamily: words[currentWordIndex].font }}
+                  className="text-red-500"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.8 }}
+                >
+                  {words[currentWordIndex].text}
+                </motion.span>
+              </h1>
+            ) : (
+              <motion.h1
+                className="text-6xl font-extrabold z-10 text-blue-300"
+                style={{
+                  fontFamily: "Satisfy, cursive",
+                  textShadow: "0px 0px 10px rgba(173, 216, 230, 0.8)",
+                }}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1.5, ease: "easeOut" }}
+              >
+                How have you beeenn? 💙
+              </motion.h1>
+            )
+          ) : null}
+        </AnimatePresence>
+      )}
+
+      {/* Options (only show if not in Go Out screen) */}
+      {!selectedOption && showDarkModeText && !showGoOutOptions && !showYesResponse && !showNoResponse && !showGreatResponse && !showMehhResponse && (
+        <div className="absolute bottom-40 flex gap-6">
+          {["Great 😊", "Mehh 😕", "Apki Yad Arahii Thi Bahut 🥺"].map(
+            (text, index) => (
+              <motion.button
+                key={index}
+                className="text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500"
+                style={{
+                  fontFamily: "Caveat, cursive",
+                  background: "rgba(255, 255, 255, 0.1)",
+                  backdropFilter: "blur(10px)",
+                }}
+                whileHover={{ scale: 1.2, rotate: index === 1 ? -3 : 3 }}
+                whileTap={{ scale: 0.9 }}
+                onClick={() => setSelectedOption(text)}
+              >
+                {text}
+              </motion.button>
+            )
+          )}
+        </div>
+      )}
+
+      {/* Melted Folded Part */}
+      {selectedOption === "Apki Yad Arahii Thi Bahut 🥺" && !showGoOutOptions && (
+        <motion.div
+          key="melted"
+          className="absolute inset-0 flex items-center justify-center text-6xl font-extrabold text-white"
+          style={{ background: "rgb(255, 80, 80)" }}
+          initial={{ clipPath: "circle(0% at 100% 100%)" }}
+          animate={{ clipPath: "circle(150% at 100% 100%)" }}
+          exit={{ clipPath: "circle(0% at 100% 100%)" }}
+          transition={{ duration: 1 }}
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.5, duration: 1 }}
+            className="text-center"
+          >
+            <motion.p
+              className="text-white text-7xl"
+              style={{ fontFamily: "Permanent Marker, cursive" }}
+            >
+              MELTED
+            </motion.p>
+            <motion.p
+              className="text-white text-7xl"
+              style={{ fontFamily: "Permanent Marker, cursive" }}
+            >
+              FOLDED
+            </motion.p>
+            {showMissedYouText && (
+              <motion.p
+                className="text-white text-4xl mt-4"
+                style={{ fontFamily: "Caveat, cursive" }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.5, duration: 1 }}
+              >
+                I missed you more btw. 😤
+              </motion.p>
+            )}
+          </motion.div>
+        </motion.div>
+      )}
+
+      {/* Go Out Screen (clears everything else) */}
+      {showGoOutOptions && (
+        <motion.div
+          className="absolute inset-0 flex flex-col items-center justify-center"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1 }}
         >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+          <motion.p
+            className="text-6xl font-extrabold text-center"
+            style={{ fontFamily: "Caveat, cursive" }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 1 }}
+          >
+            So darling, would you like to go out with me? &lt;333<br />
+            Hope to do lots of fun things together!
+          </motion.p>
+          <motion.div
+            className="flex gap-6 mt-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1, duration: 1 }}
+          >
+            <motion.button
+              className="text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500"
+              style={{
+                fontFamily: "Caveat, cursive",
+                background: "rgba(255, 255, 255, 0.1)",
+                backdropFilter: "blur(10px)",
+              }}
+              whileHover={{ scale: 1.2 }}
+              whileTap={{ scale: 0.9 }}
+              onClick={handleYesClick}
+            >
+              Yes 💙
+            </motion.button>
+            <motion.button
+              className="text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500"
+              style={{
+                fontFamily: "Caveat, cursive",
+                background: "rgba(255, 255, 255, 0.1)",
+                backdropFilter: "blur(10px)",
+              }}
+              whileHover={{ scale: 1.2 }}
+              whileTap={{ scale: 0.9 }}
+              onClick={handleNoClick}
+            >
+              No 💔
+            </motion.button>
+          </motion.div>
+        </motion.div>
+      )}
+
+      {/* Yes Response */}
+      {showYesResponse && (
+        <motion.div
+          key="yes-response"
+          className="absolute inset-0 flex flex-col items-center justify-center bg-pink-100"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1 }}
         >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+          {/* Heart-shaped balloons */}
+          {[...Array(10)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute text-6xl"
+              style={{
+                left: `${Math.random() * 100}%`,
+                bottom: `${Math.random() * 100}%`,
+              }}
+              initial={{ y: "100vh" }}
+              animate={{ y: "-100vh" }}
+              transition={{
+                duration: Math.random() * 5 + 5,
+                repeat: Infinity,
+                delay: Math.random() * 2,
+              }}
+            >
+              💙
+            </motion.div>
+          ))}
+          <motion.p
+            className="text-6xl font-extrabold text-pink-600 text-center"
+            style={{ fontFamily: "Satisfy, cursive" }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1, duration: 1 }}
+          >
+            OMG GUYSSSS SHE SAID YESSSS 😭😭😭💙💙💙✨✨✨✨
+          </motion.p>
+          <motion.p
+            className="text-4xl font-bold text-pink-600 mt-4"
+            style={{ fontFamily: "Caveat, cursive" }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.5, duration: 1 }}
+          >
+            LY2 bbg
+          </motion.p>
+          <motion.button
+            className="mt-8 text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500 bg-pink-600 text-white"
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={handleReset}
+          >
+            Reset
+          </motion.button>
+        </motion.div>
+      )}
+
+      {/* No Response */}
+      {showNoResponse && (
+        <motion.div
+          key="no-response"
+          className="absolute inset-0 flex flex-col items-center justify-center bg-gray-900"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+        >
+          <motion.p
+            className="text-4xl font-bold text-blue-300 text-center"
+            style={{ fontFamily: "Caveat, cursive" }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 1 }}
+          >
+            Are you sure? I'll be really sad :(
+          </motion.p>
+          <motion.button
+            className="mt-8 text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500 bg-blue-600 text-white"
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={handleReset}
+          >
+            Reset
+          </motion.button>
+        </motion.div>
+      )}
+
+      {/* Great Response */}
+      {showGreatResponse && (
+        <motion.div
+          key="great-response"
+          className="absolute inset-0 flex flex-col items-center justify-center bg-green-100"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+        >
+          <motion.p
+            className="text-6xl font-extrabold text-green-600 text-center"
+            style={{ fontFamily: "Satisfy, cursive" }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 1 }}
+          >
+            YAYYY! I'm so happy you're doing great! 🥳💚
+          </motion.p>
+          <motion.button
+            className="mt-8 text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500 bg-green-600 text-white"
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={handleReset}
+          >
+            Reset
+          </motion.button>
+        </motion.div>
+      )}
+
+      {/* Mehh Response */}
+      {showMehhResponse && (
+        <motion.div
+          key="mehh-response"
+          className="absolute inset-0 flex flex-col items-center justify-center bg-yellow-100"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+        >
+          <motion.p
+            className="text-6xl font-extrabold text-yellow-600 text-center"
+            style={{ fontFamily: "Caveat, cursive" }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 1 }}
+          >
+            Aww Mehh-ek what happened? Tell me more about it. 😢<br />
+            The least I can do is listen to your problems.
+          </motion.p>
+          <motion.button
+            className="mt-8 text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500 bg-yellow-600 text-white"
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={handleReset}
+          >
+            Reset
+          </motion.button>
+        </motion.div>
+      )}
     </div>
   );
 }
