@@ -37,7 +37,7 @@ export default function Home() {
   const [showRomanticKissResponse, setShowRomanticKissResponse] = useState(false);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
 
-  const audioRef = useRef(null); // Ref to manage the audio instance
+  const audioRef = useRef<HTMLAudioElement>(null); // Ref to manage the audio instance
 
   useEffect(() => {
     const wordInterval = setInterval(() => {
@@ -76,7 +76,7 @@ export default function Home() {
     }
   };
 
-  const changeSong = (songFile) => {
+  const changeSong = (songFile: string) => {
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
