@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import "@fontsource/caveat"; // Importing Google Fonts
+import "@fontsource/caveat"; 
 import "@fontsource/satisfy";
 import "@fontsource/permanent-marker";
 import "@fontsource/oleo-script";
@@ -35,9 +35,10 @@ export default function Home() {
   const [showRomanticYesResponse, setShowRomanticYesResponse] = useState(false);
   const [showRomanticNoResponse, setShowRomanticNoResponse] = useState(false);
   const [showRomanticKissResponse, setShowRomanticKissResponse] = useState(false);
+  const [showFinalScreen, setshowFinalScreen] = useState(false);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
 
-  const audioRef = useRef<HTMLAudioElement>(null); // Ref to manage the audio instance
+  const audioRef = useRef<HTMLAudioElement>(null);
   
   useEffect(() => {
     const wordInterval = setInterval(() => {
@@ -51,7 +52,7 @@ export default function Home() {
         }
         return prev + 1;
       });
-    }, 1600); // Slightly faster animation
+    }, 1600);
 
     return () => clearInterval(wordInterval);
   }, []);
@@ -143,6 +144,9 @@ export default function Home() {
     } else if (selectedOption === "Just kiss me already") {
       setShowRomanticKissResponse(true);
       changeSong("/daddy.mp3"); 
+    } else if (selectedOption === "Click here when done") {
+      setshowFinalScreen(true); // Show the final screen
+      changeSong("/jane.mp3");
     }
   }, [selectedOption]);
 
@@ -336,7 +340,7 @@ export default function Home() {
             transition={{ delay: 0.5, duration: 1 }}
           >
             So darling, would you like to go out with me? &lt;333<br />
-            Hope to do a lot of fun things together!
+            Hope to do lots of fun things together!
           </motion.p>
           <motion.div
             className="flex gap-6 mt-8"
@@ -410,7 +414,8 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1, duration: 1 }}
           >
-            OMG GUYSSSS SHE SAID YESSSS 😭😭😭💙💙💙✨✨✨✨
+            OMG GUYSSSS SHE SAID YESSSS!!! 😭😭😭💙💙💙✨✨✨<br/>
+            Where? When? What? Shit I have so much to prepare for... 
           </motion.p>
           <motion.p
             className="text-4xl font-bold text-pink-600 mt-4"
@@ -419,7 +424,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.5, duration: 1 }}
           >
-            LY2 bbg
+            Trust me honey, I&apos;ll make sure you never forget these days.
           </motion.p>
           <motion.button
             className="mt-8 text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500 bg-pink-600 text-white"
@@ -477,7 +482,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1 }}
           >
-            YAYYY! Glad to hear that you&apos;ve been doing great! Be that way girlll.<br/> <span className="text-green">Did anyone say that you have a beautiful smile? Cause you really do and should smile more.</span><br/> I&apos;ll be sure to keep you in good spirits <br/>(with me ofc)💚
+            YAYYY! Glad to hear that you&apos;ve been doing great! Be that way girlll.<br/> <span className="text-green">Did anyone tell you that you have a beautiful smile?<br/> Cause you really do and should smile more.</span><br/> I&apos;ll be sure to keep you in good spirits <br/>(with me ofc)💚
           </motion.p>
           <motion.button
             className="mt-8 text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500 bg-green-600 text-white"
@@ -545,7 +550,7 @@ export default function Home() {
               animate={{ opacity: 1 }}
               transition={{ delay: 1, duration: 1 }}
             >
-              {["Ha bahout", "Nope", "Just kiss me already"].map((text, index) => (
+              {["Ha bahout", "Nope", "Just kiss me already", "Click here when done"].map((text, index) => (
                 <motion.button
                   key={index}
                   className="text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500"
@@ -679,6 +684,53 @@ export default function Home() {
           </motion.button>
         </motion.div>
       )}
+
+      {/* Final Screen */}
+      {showFinalScreen && (
+        <motion.div
+          key="final-screen"
+          className="absolute inset-0 flex flex-col items-center justify-center bg-black text-white"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+        >
+          {/* Your Paragraph */}
+          <motion.p
+            className="text-4xl font-bold text-center mb-8"
+            style={{ fontFamily: "Caveat, cursive" }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 1 }}
+          >
+              Finally, wanted to say that I know I can be annoying sometimes (but atleast I'm funny and smart hehe), so thank you for putting up with me now and in future (yes I'm not going anywhere so deal with it).  That was all for now. Hope you liked it. <br/>Byeee 💖
+          </motion.p>
+
+          {/* Picture Gallery */}
+          <div className="grid grid-cols-2 gap-8">
+            {[ "pic3.jpg", "pic2.jpg"].map((pic, index) => (
+              <motion.div
+                key={index}
+                className="relative"
+                initial={{ scale: 0, rotate: -45 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ delay: index * 0.5, duration: 1 }}
+                whileHover={{ scale: 1.1, rotate: 5 }}
+              >
+                <img
+                  src={pic}
+                  alt={`Us ${index + 1}`}
+                  className="w-64 h-64 object-cover rounded-lg shadow-2xl"
+                  style={{ boxShadow: "0px 0px 20px rgba(255, 255, 255, 0.5)" }}
+                />
+                <motion.div
+                  className="absolute inset-0 bg-black opacity-0 hover:opacity-30 rounded-lg transition-opacity duration-300"
+                />
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      )}
+
     </div>
   );
 }
