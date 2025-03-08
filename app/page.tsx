@@ -38,7 +38,7 @@ export default function Home() {
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement>(null); // Ref to manage the audio instance
-
+  
   useEffect(() => {
     const wordInterval = setInterval(() => {
       setCurrentWordIndex((prev) => {
@@ -285,13 +285,13 @@ export default function Home() {
               className="text-white text-7xl"
               style={{ fontFamily: "Permanent Marker, cursive" }}
             >
-              MELTED
+              MELTED.
             </motion.p>
             <motion.p
               className="text-white text-7xl"
               style={{ fontFamily: "Permanent Marker, cursive" }}
             >
-              FOLDED
+              FOLDED.
             </motion.p>
             {showMissedYouText && (
               <motion.p
@@ -307,6 +307,18 @@ export default function Home() {
           </motion.div>
         </motion.div>
       )}
+
+{showGoOutText && (
+  <motion.p
+    className="text-4xl font-bold text-red-600 text-center"
+    style={{ fontFamily: "Caveat, cursive" }}
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    transition={{ delay: 0.5, duration: 1 }}
+  >
+    
+  </motion.p>
+)}
 
       {/* Go Out Screen (clears everything else) */}
       {showGoOutOptions && (
@@ -324,7 +336,7 @@ export default function Home() {
             transition={{ delay: 0.5, duration: 1 }}
           >
             So darling, would you like to go out with me? &lt;333<br />
-            Hope to do lots of fun things together!
+            Hope to do a lot of fun things together!
           </motion.p>
           <motion.div
             className="flex gap-6 mt-8"
@@ -436,7 +448,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1 }}
           >
-            Are you sure? I'll be really sad :(
+            Are you sure? I&apos;ll be really sad :(
           </motion.p>
           <motion.button
             className="mt-8 text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500 bg-blue-600 text-white"
@@ -465,7 +477,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1 }}
           >
-            YAYYY! I'm so happy you're doing great! 🥳💚
+            YAYYY! Glad to hear that you&apos;ve been doing great! Be that way girlll.<br/> <span className="text-green">Did anyone say that you have a beautiful smile? Cause you really do and should smile more.</span><br/> I&apos;ll be sure to keep you in good spirits <br/>(with me ofc)💚
           </motion.p>
           <motion.button
             className="mt-8 text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500 bg-green-600 text-white"
@@ -494,8 +506,8 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1 }}
           >
-            Aww Mehh-ek what happened? Tell me more about it. 😢<br />
-            The least I can do is listen to your problems.
+            Aww Mehh-ek what happened? 😭 Tell me more about it sweetheart. <br />
+            The least I can do is listen to your problems. And if you want (iff) maybe we can think of a solution together.<br/> Just know that I&apos;m here for you always.
           </motion.p>
           <motion.button
             className="mt-8 text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500 bg-yellow-600 text-white"
@@ -608,7 +620,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1 }}
           >
-            Aww ok bae I'll try to do something better next time.
+            Aww ok bae I&apos;ll try to do something better next time. Will meet those standards for sure. &lt;333
           </motion.p>
           <motion.p
             className="text-4xl font-bold text-purple-600 mt-4"
@@ -617,7 +629,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1, duration: 1 }}
           >
-            Btw thank you for the tshirt love.
+            Btw thank you for the tshirt sweetheart.
           </motion.p>
           <motion.button
             className="mt-8 text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500 bg-purple-600 text-white"
@@ -646,7 +658,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1 }}
           >
-            It was a trap. There is nothing here. You are getting kissed now baby for fucking real. DO NOT RESIST.
+            It was a trap. There is nothing here. You are getting kissed now baby for real. Daddy&apos;s home and it&apos;s time to play.<br/> DO NOT RESIST.
           </motion.p>
           <motion.p
             className="text-4xl font-bold text-purple-600 mt-4"
