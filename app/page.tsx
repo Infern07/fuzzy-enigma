@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import "@fontsource/caveat"; 
+import "@fontsource/caveat";
 import "@fontsource/satisfy";
 import "@fontsource/permanent-marker";
 import "@fontsource/oleo-script";
@@ -34,12 +34,13 @@ export default function Home() {
   const [showRomanticOptions, setShowRomanticOptions] = useState(false);
   const [showRomanticYesResponse, setShowRomanticYesResponse] = useState(false);
   const [showRomanticNoResponse, setShowRomanticNoResponse] = useState(false);
-  const [showRomanticKissResponse, setShowRomanticKissResponse] = useState(false);
+  const [showRomanticKissResponse, setShowRomanticKissResponse] =
+    useState(false);
   const [showFinalScreen, setshowFinalScreen] = useState(false);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement>(null);
-  
+
   useEffect(() => {
     const wordInterval = setInterval(() => {
       setCurrentWordIndex((prev) => {
@@ -140,10 +141,10 @@ export default function Home() {
       changeSong("/co2.mp3");
     } else if (selectedOption === "Nope") {
       setShowRomanticNoResponse(true);
-      changeSong("/choad.mp3"); 
+      changeSong("/choad.mp3");
     } else if (selectedOption === "Just kiss me already") {
       setShowRomanticKissResponse(true);
-      changeSong("/daddy.mp3"); 
+      changeSong("/daddy.mp3");
     } else if (selectedOption === "Click here when done") {
       setshowFinalScreen(true); // Show the final screen
       changeSong("/jane.mp3");
@@ -181,74 +182,95 @@ export default function Home() {
       )}
 
       {/* Floating hearts (only show if not in Go Out screen) */}
-      {!showGoOutOptions && !showYesResponse && !showNoResponse && !showGreatResponse && !showMehhResponse && !showRomanticQuestion && (
-        <div className="absolute inset-0 pointer-events-none">
-          {[...Array(10)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute text-2xl"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-              }}
-              initial={{ opacity: 0 }}
-              animate={{
-                opacity: [0, 1, 0],
-                y: "-100vh",
-              }}
-              transition={{
-                duration: Math.random() * 5 + 3,
-                repeat: Infinity,
-              }}
-            >
-              {theme === "light" ? "❤️" : "💙"}
-            </motion.div>
-          ))}
-        </div>
-      )}
+      {!showGoOutOptions &&
+        !showYesResponse &&
+        !showNoResponse &&
+        !showGreatResponse &&
+        !showMehhResponse &&
+        !showRomanticQuestion && (
+          <div className="absolute inset-0 pointer-events-none">
+            {[...Array(10)].map((_, i) => (
+              <motion.div
+                key={i}
+                className="absolute text-2xl"
+                style={{
+                  left: `${Math.random() * 100}%`,
+                  top: `${Math.random() * 100}%`,
+                }}
+                initial={{ opacity: 0 }}
+                animate={{
+                  opacity: [0, 1, 0],
+                  y: "-100vh",
+                }}
+                transition={{
+                  duration: Math.random() * 5 + 3,
+                  repeat: Infinity,
+                }}
+              >
+                {theme === "light" ? "❤️" : "💙"}
+              </motion.div>
+            ))}
+          </div>
+        )}
 
       {/* Main Text (only show if not in Go Out screen) */}
-      {!showGoOutOptions && !showYesResponse && !showNoResponse && !showGreatResponse && !showMehhResponse && !showRomanticQuestion && (
-        <AnimatePresence mode="wait">
-          {!selectedOption ? (
-            !showDarkModeText ? (
-              <h1 className="text-6xl font-extrabold z-10 font-lobster">
-                Helloooooo{" "}
-                <motion.span
-                  key={currentWordIndex}
-                  style={{ fontFamily: words[currentWordIndex].font }}
-                  className="text-red-500"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.8 }}
+      {!showGoOutOptions &&
+        !showYesResponse &&
+        !showNoResponse &&
+        !showGreatResponse &&
+        !showMehhResponse &&
+        !showRomanticQuestion && (
+          <AnimatePresence mode="wait">
+            {!selectedOption ? (
+              !showDarkModeText ? (
+                <h1 className="text-6xl font-extrabold z-10 font-lobster">
+                  Helloooooo{" "}
+                  <motion.span
+                    key={currentWordIndex}
+                    style={{ fontFamily: words[currentWordIndex].font }}
+                    className="text-red-500"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.8 }}
+                  >
+                    {words[currentWordIndex].text}
+                  </motion.span>
+                </h1>
+              ) : (
+                <motion.h1
+                  className="text-6xl font-extrabold z-10 text-blue-300"
+                  style={{
+                    fontFamily: "Satisfy, cursive",
+                    textShadow: "0px 0px 10px rgba(173, 216, 230, 0.8)",
+                  }}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 1.5, ease: "easeOut" }}
                 >
-                  {words[currentWordIndex].text}
-                </motion.span>
-              </h1>
-            ) : (
-              <motion.h1
-                className="text-6xl font-extrabold z-10 text-blue-300"
-                style={{
-                  fontFamily: "Satisfy, cursive",
-                  textShadow: "0px 0px 10px rgba(173, 216, 230, 0.8)",
-                }}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1.5, ease: "easeOut" }}
-              >
-                How have you beeenn? 💙
-              </motion.h1>
-            )
-          ) : null}
-        </AnimatePresence>
-      )}
+                  How have you beeenn? 💙
+                </motion.h1>
+              )
+            ) : null}
+          </AnimatePresence>
+        )}
 
       {/* Options (only show if not in Go Out screen) */}
-      {!selectedOption && showDarkModeText && !showGoOutOptions && !showYesResponse && !showNoResponse && !showGreatResponse && !showMehhResponse && !showRomanticQuestion && (
-        <div className="absolute bottom-40 flex gap-6">
-          {["Great 😊", "Mehh 😕", "Apki Yad Arahii Thi Bahut 🥺", "Click here after you're done"].map(
-            (text, index) => (
+      {!selectedOption &&
+        showDarkModeText &&
+        !showGoOutOptions &&
+        !showYesResponse &&
+        !showNoResponse &&
+        !showGreatResponse &&
+        !showMehhResponse &&
+        !showRomanticQuestion && (
+          <div className="absolute bottom-40 flex gap-6">
+            {[
+              "Great 😊",
+              "Mehh 😕",
+              "Apki Yad Arahii Thi Bahut 🥺",
+              "Click here after you're done",
+            ].map((text, index) => (
               <motion.button
                 key={index}
                 className="text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500"
@@ -263,66 +285,64 @@ export default function Home() {
               >
                 {text}
               </motion.button>
-            )
-          )}
-        </div>
-      )}
+            ))}
+          </div>
+        )}
 
       {/* Melted Folded Part */}
-      {selectedOption === "Apki Yad Arahii Thi Bahut 🥺" && !showGoOutOptions && (
-        <motion.div
-          key="melted"
-          className="absolute inset-0 flex items-center justify-center text-6xl font-extrabold text-white"
-          style={{ background: "rgb(255, 80, 80)" }}
-          initial={{ clipPath: "circle(0% at 100% 100%)" }}
-          animate={{ clipPath: "circle(150% at 100% 100%)" }}
-          exit={{ clipPath: "circle(0% at 100% 100%)" }}
-          transition={{ duration: 1 }}
-        >
+      {selectedOption === "Apki Yad Arahii Thi Bahut 🥺" &&
+        !showGoOutOptions && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.5, duration: 1 }}
-            className="text-center"
+            key="melted"
+            className="absolute inset-0 flex items-center justify-center text-6xl font-extrabold text-white"
+            style={{ background: "rgb(255, 80, 80)" }}
+            initial={{ clipPath: "circle(0% at 100% 100%)" }}
+            animate={{ clipPath: "circle(150% at 100% 100%)" }}
+            exit={{ clipPath: "circle(0% at 100% 100%)" }}
+            transition={{ duration: 1 }}
           >
-            <motion.p
-              className="text-white text-7xl"
-              style={{ fontFamily: "Permanent Marker, cursive" }}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.5, duration: 1 }}
+              className="text-center"
             >
-              MELTED.
-            </motion.p>
-            <motion.p
-              className="text-white text-7xl"
-              style={{ fontFamily: "Permanent Marker, cursive" }}
-            >
-              FOLDED.
-            </motion.p>
-            {showMissedYouText && (
               <motion.p
-                className="text-white text-4xl mt-4"
-                style={{ fontFamily: "Caveat, cursive" }}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5, duration: 1 }}
+                className="text-white text-7xl"
+                style={{ fontFamily: "Permanent Marker, cursive" }}
               >
-                I missed you more btw. 😤
+                MELTED.
               </motion.p>
-            )}
+              <motion.p
+                className="text-white text-7xl"
+                style={{ fontFamily: "Permanent Marker, cursive" }}
+              >
+                FOLDED.
+              </motion.p>
+              {showMissedYouText && (
+                <motion.p
+                  className="text-white text-4xl mt-4"
+                  style={{ fontFamily: "Caveat, cursive" }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.5, duration: 1 }}
+                >
+                  I missed you more btw. 😤
+                </motion.p>
+              )}
+            </motion.div>
           </motion.div>
-        </motion.div>
-      )}
+        )}
 
-{showGoOutText && (
-  <motion.p
-    className="text-4xl font-bold text-red-600 text-center"
-    style={{ fontFamily: "Caveat, cursive" }}
-    initial={{ opacity: 0 }}
-    animate={{ opacity: 1 }}
-    transition={{ delay: 0.5, duration: 1 }}
-  >
-    
-  </motion.p>
-)}
+      {showGoOutText && (
+        <motion.p
+          className="text-4xl font-bold text-red-600 text-center"
+          style={{ fontFamily: "Caveat, cursive" }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5, duration: 1 }}
+        ></motion.p>
+      )}
 
       {/* Go Out Screen (clears everything else) */}
       {showGoOutOptions && (
@@ -339,7 +359,8 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1 }}
           >
-            So darling, would you like to go out with me? &lt;333<br />
+            So darling, would you like to go out with me? &lt;333
+            <br />
             Hope to do lots of fun things together!
           </motion.p>
           <motion.div
@@ -414,8 +435,9 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1, duration: 1 }}
           >
-            OMG GUYSSSS SHE SAID YESSSS!!! 😭😭😭💙💙💙✨✨✨<br/>
-            Where? When? What? Shit I have so much to prepare for... 
+            OMG GUYSSSS SHE SAID YESSSS!!! 😭😭😭💙💙💙✨✨✨
+            <br />
+            Where? When? What? Shit I have so much to prepare for...
           </motion.p>
           <motion.p
             className="text-4xl font-bold text-pink-600 mt-4"
@@ -482,7 +504,15 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1 }}
           >
-            YAYYY! Glad to hear that you&apos;ve been doing great! Be that way girlll.<br/> <span className="text-green">Did anyone tell you that you have a beautiful smile?<br/> Cause you really do and should smile more.</span><br/> I&apos;ll be sure to keep you in good spirits <br/>(with me ofc)💚
+            YAYYY! Glad to hear that you&apos;ve been doing great! Be that way
+            girlll.
+            <br />{" "}
+            <span className="text-green">
+              Did anyone tell you that you have a beautiful smile?
+              <br /> Cause you really do and should smile more.
+            </span>
+            <br /> I&apos;ll be sure to keep you in good spirits <br />
+            (with me ofc)💚
           </motion.p>
           <motion.button
             className="mt-8 text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500 bg-green-600 text-white"
@@ -511,8 +541,11 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1 }}
           >
-            Aww Mehh-ek what happened? 😭 Tell me more about it sweetheart. <br />
-            The least I can do is listen to your problems. And if you want (iff) maybe we can think of a solution together.<br/> Just know that I&apos;m here for you always.
+            Aww Mehh-ek what happened? 😭 Tell me more about it sweetheart.{" "}
+            <br />
+            The least I can do is listen to your problems. And if you want (iff)
+            maybe we can think of a solution together.
+            <br /> Just know that I&apos;m here for you always.
           </motion.p>
           <motion.button
             className="mt-8 text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500 bg-yellow-600 text-white"
@@ -550,7 +583,12 @@ export default function Home() {
               animate={{ opacity: 1 }}
               transition={{ delay: 1, duration: 1 }}
             >
-              {["Ha bahout", "Nope", "Just kiss me already", "Click here when done"].map((text, index) => (
+              {[
+                "Ha bahout",
+                "Nope",
+                "Just kiss me already",
+                "Click here when done",
+              ].map((text, index) => (
                 <motion.button
                   key={index}
                   className="text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500"
@@ -587,7 +625,9 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1 }}
           >
-            I know right. Just for you though. And I hope you be just as with me. <br/>ONLY ME.
+            I know right. Just for you though. And I hope you be just as with
+            me. <br />
+            ONLY ME.
           </motion.p>
           <motion.p
             className="text-4xl font-bold text-purple-600 mt-4"
@@ -625,7 +665,8 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1 }}
           >
-            Aww ok bae I&apos;ll try to do something better next time. Will meet those standards for sure. &lt;333
+            Aww ok bae I&apos;ll try to do something better next time. Will meet
+            those standards for sure. &lt;333
           </motion.p>
           <motion.p
             className="text-4xl font-bold text-purple-600 mt-4"
@@ -663,7 +704,9 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1 }}
           >
-            It was a trap. There is nothing here. You are getting kissed now baby for real. Daddy&apos;s home and it&apos;s time to play.<br/> DO NOT RESIST.
+            It was a trap. There is nothing here. You are getting kissed now
+            baby for real. Daddy&apos;s home and it&apos;s time to play.
+            <br /> DO NOT RESIST.
           </motion.p>
           <motion.p
             className="text-4xl font-bold text-purple-600 mt-4"
@@ -702,12 +745,16 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1 }}
           >
-              Finally, wanted to say that I know I can be annoying sometimes (but atleast I'm funny and smart hehe), so thank you for putting up with me now and in future (yes I'm not going anywhere so deal with it).  That was all for now. Hope you liked it. <br/>Byeee 💖
+            Finally, wanted to say that I know I can be annoying sometimes (but
+            atleast I&apos;m funny and smart hehe), so thank you for putting up
+            with me now and in future (yes I&apos;m not going anywhere so deal
+            with it). That was all for now. Hope you liked it. <br />
+            Byeee 💖
           </motion.p>
 
           {/* Picture Gallery */}
           <div className="grid grid-cols-2 gap-8">
-            {[ "pic3.jpg", "pic2.jpg"].map((pic, index) => (
+            {["pic3.jpg", "pic2.jpg"].map((pic, index) => (
               <motion.div
                 key={index}
                 className="relative"
@@ -722,15 +769,12 @@ export default function Home() {
                   className="w-64 h-64 object-cover rounded-lg shadow-2xl"
                   style={{ boxShadow: "0px 0px 20px rgba(255, 255, 255, 0.5)" }}
                 />
-                <motion.div
-                  className="absolute inset-0 bg-black opacity-0 hover:opacity-30 rounded-lg transition-opacity duration-300"
-                />
+                <motion.div className="absolute inset-0 bg-black opacity-0 hover:opacity-30 rounded-lg transition-opacity duration-300" />
               </motion.div>
             ))}
           </div>
         </motion.div>
       )}
-
     </div>
   );
 }
