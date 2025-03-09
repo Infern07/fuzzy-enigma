@@ -437,7 +437,7 @@ export default function Home() {
           >
             OMG GUYSSSS SHE SAID YESSSS!!! 😭😭😭💙💙💙✨✨✨
             <br />
-            Where? When? What? Shit I have so much to prepare for...
+            Where? When? What?
           </motion.p>
           <motion.p
             className="text-4xl font-bold text-pink-600 mt-4"
@@ -586,7 +586,6 @@ export default function Home() {
               {[
                 "Ha bahout",
                 "Nope",
-                "Just kiss me already",
                 "Click here when done",
               ].map((text, index) => (
                 <motion.button
@@ -636,7 +635,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1, duration: 1 }}
           >
-            Also thank you for the tshirt love.
+            Also thank you for the tshirt honey.
           </motion.p>
           <motion.button
             className="mt-8 text-2xl px-6 py-3 rounded-lg font-bold transition-all duration-500 bg-purple-600 text-white"
@@ -704,9 +703,6 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1 }}
           >
-            It was a trap. There is nothing here. You are getting kissed now
-            baby for real. Daddy&apos;s home and it&apos;s time to play.
-            <br /> DO NOT RESIST.
           </motion.p>
           <motion.p
             className="text-4xl font-bold text-purple-600 mt-4"
