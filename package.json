@@ -20,7 +20,7 @@
     "framer-motion": "^12.4.7",
     "import": "^0.0.6",
     "lucide-react": "^0.475.0",
-    "next": "15.1.7",
+    "next": "15.1.11",
     "react": "^19.0.0",
     "react-confetti": "^6.2.2",
     "react-countdown": "^2.3.6",
